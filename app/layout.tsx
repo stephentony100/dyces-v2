@@ -78,6 +78,66 @@ export default function RootLayout({
               */}
               <Loader />
 
+              {/*
+                LAYER 4 — Mobile gate (z-index: 200)
+                Shown only on screens narrower than 1024px.
+                Pure CSS — no JS, no hydration delay.
+              */}
+              <div
+                className="mobile-gate fixed inset-0 flex flex-col items-center justify-center z-[200] pointer-events-auto"
+                style={{
+                  background: '#07080F',
+                  backdropFilter: 'blur(20px)',
+                  WebkitBackdropFilter: 'blur(20px)',
+                }}
+              >
+                <img
+                  src="/assets/logo/dyce-logo-white.png"
+                  alt="Dyces Fun"
+                  style={{ height: '28px', width: 'auto', marginBottom: '40px', opacity: 0.9 }}
+                  draggable={false}
+                />
+                <p
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '10px',
+                    letterSpacing: '0.22em',
+                    textTransform: 'uppercase',
+                    color: 'rgba(248,247,255,0.25)',
+                    marginBottom: '16px',
+                  }}
+                >
+                  Desktop experience
+                </p>
+                <p
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '22px',
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
+                    color: '#F8F7FF',
+                    textAlign: 'center',
+                    maxWidth: '280px',
+                    lineHeight: 1.3,
+                    marginBottom: '12px',
+                  }}
+                >
+                  Works best on a laptop or larger screen.
+                </p>
+                <p
+                  style={{
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '13px',
+                    color: 'rgba(248,247,255,0.35)',
+                    textAlign: 'center',
+                    maxWidth: '260px',
+                    lineHeight: 1.65,
+                  }}
+                >
+                  The arena is a full desktop experience. Visit on a bigger screen to enter the game.
+                </p>
+              </div>
+
             </SceneProvider>
           </AudioProvider>
         </SolanaWalletProvider>

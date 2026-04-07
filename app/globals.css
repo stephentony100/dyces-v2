@@ -125,6 +125,16 @@
   }
 }
 
+/* Mobile gate — hidden on large screens, shown on anything below 1024px */
+.mobile-gate {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .mobile-gate {
+    display: flex;
+  }
+}
+
 /* Wallet adapter overrides */
 .wallet-adapter-modal-wrapper {
   background: #0D0D1A !important;
