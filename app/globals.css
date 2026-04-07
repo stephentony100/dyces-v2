@@ -1,26 +1,151 @@
 @import "tailwindcss";
+@config "../tailwind.config.ts";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  html {
+    background: #07080F;
+    color: #F8F7FF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: transparent;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #F8F7FF;
+  }
+
+  ::-webkit-scrollbar { display: none; }
+  * { cursor: none !important; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+
+  /* Gradient text utility */
+  .text-gradient {
+    background: linear-gradient(90deg, #9381FF 0%, #B8B8FF 40%, #FFD8BE 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-p1 {
+    background: linear-gradient(90deg, #9381FF, #B8B8FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-p2 {
+    background: linear-gradient(90deg, #FFEEDD, #FFD8BE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Tabular numbers utility */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  /* Glass surface */
+  .glass {
+    background: rgba(7, 8, 15, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-light {
+    background: rgba(248, 247, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Clip-path reveal — used for text animations */
+  .clip-hidden {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .clip-visible {
+    clip-path: inset(0% 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+    transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Spotlight card — cursor-tracked glow on border and surface */
+  .spotlight-card .spotlight-border {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .spotlight-card:hover .spotlight-border {
+    opacity: 1;
+  }
+  .spotlight-card .spotlight-surface {
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .spotlight-card:hover .spotlight-surface {
+    opacity: 1;
+  }
+
+  /* Page margin utility */
+  .px-page {
+    padding-left: 64px;
+    padding-right: 64px;
+  }
+
+  @media (max-width: 768px) {
+    .px-page {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Wallet adapter overrides */
+.wallet-adapter-modal-wrapper {
+  background: #0D0D1A !important;
+  border: 0.5px solid rgba(147,129,255,0.2) !important;
+  border-radius: 4px !important;
+}
+
+.wallet-adapter-button {
+  background: transparent !important;
+  border: 0.5px solid rgba(248,247,255,0.1) !important;
+  border-radius: 2px !important;
+  transition: all 0.2s ease !important;
+  font-family: var(--font-sans) !important;
+}
+
+.wallet-adapter-button:hover {
+  background: rgba(147,129,255,0.08) !important;
+  border-color: rgba(147,129,255,0.4) !important;
+}
+
+.wallet-adapter-modal-title {
+  font-family: var(--font-display) !important;
+  color: #F8F7FF !important;
 }

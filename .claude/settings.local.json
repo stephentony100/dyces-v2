@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$PATH:/c/nvm4w/nodejs\")",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm list:*)",
+      "Bash(ls:*)",
+      "Bash(cat C:/Users/NT/Desktop/dyces-v2/postcss.config*)",
+      "Bash(mkdir:*)",
+      "Bash(timeout 30 pnpm build)",
+      "Bash(xargs grep:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm tsc:*)",
+      "Bash(node -e \"const w = require\\('@solana/wallet-adapter-wallets'\\); console.log\\(Object.keys\\(w\\).filter\\(k => k.includes\\('Adapter'\\)\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const p = require\\('@react-three/postprocessing'\\); console.log\\(Object.keys\\(p\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const p = require\\('postprocessing'\\); console.log\\(Object.keys\\(p\\).filter\\(k => k.includes\\('Blend'\\)\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const a = require\\('C:/Users/NT/Desktop/dyces-v2/node_modules/animejs/lib/anime.esm.js'\\); console.log\\(Object.keys\\(a\\).join\\('\\\\n'\\)\\)\")",
+      "Bash(node -e \"const d=require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\); const p=JSON.parse\\(d\\); console.log\\('version:', p.version, '\\\\nmain:', p.main, '\\\\nexports:', JSON.stringify\\(p.exports, null, 2\\)\\)\")",
+      "Bash(node -p \"JSON.parse\\(require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\)\\).version\")",
+      "Read(//c/Users/NT/Desktop/**)",
+      "Read(//c/Users/NT/Downloads/**)",
+      "Read(//c/Users/NT/Documents/**)",
+      "Bash(node -e ':*)",
+      "Bash(node:*)",
+      "Bash(rm:*)",
+      "Bash(pnpm exec:*)",
+      "Bash(echo \"EXIT: $?\")"
+    ]
+  }
+}
