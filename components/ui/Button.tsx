@@ -78,7 +78,7 @@ export function Button({
         background: v.background,
         color: v.color,
         border: v.border,
-        fontFamily: 'var(--font-sans)',
+        fontFamily: 'var(--font-body)',
         ...style,
       }}
       onMouseEnter={(e) => {

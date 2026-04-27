@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  devIndicators: false,
   turbopack: {
     rules: {
       '*.glsl': { type: 'raw' },

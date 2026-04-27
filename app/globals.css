@@ -1,9 +1,13 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
@@ -14,8 +18,8 @@
   }
 
   html {
-    background: #07080F;
-    color: #F8F7FF;
+    background: #F7F5F0;
+    color: #1A1A1A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -24,37 +28,21 @@
   body {
     background: transparent;
     overflow-x: hidden;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    color: #F8F7FF;
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
   }
 
   ::-webkit-scrollbar { display: none; }
-  * { cursor: none !important; }
 }
 
 @layer utilities {
 
   /* Gradient text utility */
   .text-gradient {
-    background: linear-gradient(90deg, #9381FF 0%, #B8B8FF 40%, #FFD8BE 80%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-p1 {
-    background: linear-gradient(90deg, #9381FF, #B8B8FF);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-p2 {
-    background: linear-gradient(90deg, #FFEEDD, #FFD8BE);
+    background: linear-gradient(135deg, #C4A882 0%, #E8E4DC 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -125,6 +113,12 @@
   }
 }
 
+/* Marquee — horizontal infinite scroll */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 /* Mobile gate — hidden on large screens, shown on anything below 1024px */
 .mobile-gate {
   display: none;
@@ -137,25 +131,25 @@
 
 /* Wallet adapter overrides */
 .wallet-adapter-modal-wrapper {
-  background: #0D0D1A !important;
-  border: 0.5px solid rgba(147,129,255,0.2) !important;
+  background: #F7F5F0 !important;
+  border: 0.5px solid rgba(196,168,130,0.2) !important;
   border-radius: 4px !important;
 }
 
 .wallet-adapter-button {
   background: transparent !important;
-  border: 0.5px solid rgba(248,247,255,0.1) !important;
+  border: 0.5px solid rgba(26,26,26,0.1) !important;
   border-radius: 2px !important;
   transition: all 0.2s ease !important;
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-body) !important;
 }
 
 .wallet-adapter-button:hover {
-  background: rgba(147,129,255,0.08) !important;
-  border-color: rgba(147,129,255,0.4) !important;
+  background: rgba(196,168,130,0.08) !important;
+  border-color: rgba(196,168,130,0.4) !important;
 }
 
 .wallet-adapter-modal-title {
-  font-family: var(--font-display) !important;
-  color: #F8F7FF !important;
+  font-family: var(--font-heading) !important;
+  color: #1A1A1A !important;
 }

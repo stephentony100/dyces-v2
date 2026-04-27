@@ -27,7 +27,11 @@
       "Bash(echo \"EXIT: $?\")",
       "Bash(pnpm run:*)",
       "Bash(pnpm install:*)",
-      "Bash(CI=true pnpm install)"
+      "Bash(CI=true pnpm install)",
+      "mcp__plugin_claude-mem_mcp-search__smart_outline",
+      "mcp__plugin_claude-mem_mcp-search__get_observations",
+      "Bash(python3 -c \"import sys, json; lines = sys.stdin.read\\(\\).strip\\(\\).split\\('\\\\n'\\); [print\\(json.loads\\(l\\).get\\('role',''\\) + ': ' + str\\(json.loads\\(l\\).get\\('content',''\\)\\)[:300]\\) for l in lines[-10:] if l.strip\\(\\)]\")",
+      "Bash(NEXT_TURBOPACK=0 pnpm build)"
     ]
   }
 }

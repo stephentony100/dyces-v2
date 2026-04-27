@@ -1,5 +1,5 @@
 {
-  "name": "dyces-v2",
+  "name": "cove",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -33,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.184.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

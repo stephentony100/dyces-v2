@@ -9,29 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-sans)', 'monospace'],
+        heading: ['var(--font-heading)', 'serif'],
+        body: ['var(--font-body)', 'sans-serif'],
+        display: ['var(--font-heading)', 'serif'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-body)', 'monospace'],
       },
       colors: {
         void: '#07080F',
         obsidian: '#0D0D1A',
-        p1: {
-          DEFAULT: '#9381FF',
-          light: '#B8B8FF',
-          dark: '#6B5CE7',
-          glow: 'rgba(147,129,255,0.15)',
-          border: 'rgba(147,129,255,0.25)',
-          surface: 'rgba(147,129,255,0.06)',
-        },
-        p2: {
-          DEFAULT: '#FFD8BE',
-          light: '#FFEEDD',
-          dark: '#E8A882',
-          glow: 'rgba(255,216,190,0.15)',
-          border: 'rgba(255,216,190,0.25)',
-          surface: 'rgba(255,216,190,0.06)',
-        },
+        'cove-cream': '#F7F5F0',
+        'cove-black': '#1A1A1A',
+        'cove-accent': '#C4A882',
+        'cove-muted': '#E8E4DC',
         cream: '#F8F7FF',
         'cream-60': 'rgba(248,247,255,0.6)',
         'cream-40': 'rgba(248,247,255,0.4)',
@@ -83,12 +73,10 @@ const config: Config = {
         'ultra': '0.35em',
       },
       backgroundImage: {
-        'gradient-brand': 'linear-gradient(135deg, #9381FF 0%, #B8B8FF 50%, #FFD8BE 100%)',
-        'gradient-p1': 'linear-gradient(135deg, #9381FF 0%, #B8B8FF 100%)',
-        'gradient-p2': 'linear-gradient(135deg, #FFEEDD 0%, #FFD8BE 100%)',
-        'gradient-text': 'linear-gradient(90deg, #9381FF 0%, #B8B8FF 40%, #FFD8BE 80%)',
+        'gradient-accent': 'linear-gradient(135deg, #C4A882 0%, #E8E4DC 100%)',
       },
       animation: {
+        'marquee': 'marquee 40s linear infinite',
         'pulse-slow': 'pulse 3s ease-in-out infinite',
         'float': 'float 4s ease-in-out infinite',
         'pip-pulse': 'pipPulse 1.5s ease-in-out infinite',
@@ -97,6 +85,10 @@ const config: Config = {
         'count-up': 'countUp 1s ease-out forwards',
       },
       keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-8px)' },
@@ -104,11 +96,11 @@ const config: Config = {
         pipPulse: {
           '0%, 100%': {
             opacity: '0.3',
-            boxShadow: '0 0 4px rgba(147,129,255,0.3)',
+            boxShadow: '0 0 4px rgba(196,168,130,0.3)',
           },
           '50%': {
             opacity: '1',
-            boxShadow: '0 0 16px rgba(147,129,255,0.8), 0 0 32px rgba(147,129,255,0.4)',
+            boxShadow: '0 0 16px rgba(196,168,130,0.8), 0 0 32px rgba(196,168,130,0.4)',
           },
         },
         scrollLine: {

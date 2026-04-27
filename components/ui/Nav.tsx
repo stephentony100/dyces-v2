@@ -1,102 +1,64 @@
 'use client'
+import { useEffect, useState, type RefObject } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { useWallet } from '@solana/wallet-adapter-react'
-import { useWalletStore } from '@/store/walletStore'
-import { COLOURS } from '@/lib/constants'
-import { Button } from './Button'
 
 const NAV_LINKS = [
-  { href: '/app/arena',       label: 'Arena'      },
-  { href: '/app/marketplace', label: 'Market'     },
-  { href: '/app/portfolio',   label: 'Portfolio'  },
-  { href: '/app/settlement',  label: 'Settlement' },
-  { href: '/app/referral',    label: 'Referral'   },
+  { href: '#services', label: 'Services' },
+  { href: '#work',     label: 'Work'     },
+  { href: '#about',    label: 'About'    },
+  { href: '#contact',  label: 'Contact'  },
 ]
 
-export function Nav() {
-  const pathname   = usePathname()
-  const router     = useRouter()
-  const { disconnect } = useWallet()
-  const publicKey  = useWalletStore((s) => s.publicKey)
-  const userShares = useWalletStore((s) => s.userShares)
+export function Nav({ ref }: { ref?: RefObject<HTMLElement | null> }) {
+  // const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
 
-  const p1Count = userShares.filter((s) => s.side === 'p1').length
-  const p2Count = userShares.filter((s) => s.side === 'p2').length
-  const accentColour =
-    p1Count > p2Count
-      ? COLOURS.p1.DEFAULT
-      : p2Count > p1Count
-        ? COLOURS.p2.DEFAULT
-        : 'rgba(248,247,255,0.5)'
-
-  const truncateKey = (key: string) => `${key.slice(0, 4)}...${key.slice(-4)}`
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-20 glass
-                 flex items-center justify-between px-page
-                 pointer-events-auto"
-      style={{
-        height: '72px',
-        borderBottom: '0.5px solid rgba(248,247,255,0.08)',
-      }}
+      ref={ref}
+      className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 lg:px-16 transition-all duration-500 ${
+        scrolled
+          ? 'bg-cove-cream/90 backdrop-blur-md border-b border-cove-black/10'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+      style={{ height: '72px', opacity: 0 }}
     >
       {/* Logo */}
-      <Link href="/" data-cursor-hover>
-        <img
-          src="/assets/logo/dyce-logo-white.png"
-          alt="Dyces Fun"
-          style={{ height: '28px', width: 'auto', display: 'block' }}
-        />
+      <Link href="/">
+        <span className="font-heading text-2xl font-semibold tracking-tight text-cove-black">
+          Cove
+        </span>
       </Link>
 
-      {/* Centre nav links — hidden on mobile */}
+      {/* Centre links */}
       <div className="hidden md:flex items-center gap-8">
-        {NAV_LINKS.map(({ href, label }) => {
-          const isActive = pathname === href
-          return (
-            <Link
-              key={href}
-              href={href}
-              data-cursor-hover
-              className="relative text-label-md uppercase transition-colors duration-200"
-              style={{ color: isActive ? 'rgba(248,247,255,0.9)' : 'rgba(248,247,255,0.35)' }}
-            >
-              {label}
-              {isActive && (
-                <span
-                  className="absolute -bottom-[1px] left-0 right-0 h-px"
-                  style={{ background: accentColour }}
-                />
-              )}
-            </Link>
-          )
-        })}
+        {NAV_LINKS.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            className="relative group font-body text-label-md uppercase tracking-wider text-cove-black/60 hover:text-cove-black transition-colors duration-300"
+          >
+            <span>{label}</span>
+            <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-cove-black group-hover:w-full transition-all duration-300 ease-out" />
+          </Link>
+        ))}
       </div>
 
-      {/* Mobile hamburger placeholder */}
-      <div className="flex md:hidden">
-        <span className="text-label-sm" style={{ color: 'rgba(248,247,255,0.3)' }}>☰</span>
-      </div>
-
-      {/* Wallet */}
-      <div className="hidden md:flex items-center gap-3">
-        {publicKey ? (
-          <>
-            <span className="text-label-sm tabular" style={{ color: 'rgba(248,247,255,0.4)' }}>
-              {truncateKey(publicKey)}
-            </span>
-            <Button variant="ghost" size="sm" onClick={() => disconnect()}>
-              Disconnect
-            </Button>
-          </>
-        ) : (
-          <Button variant="ghost" size="sm" onClick={() => router.push('/app')}>
-            Connect Wallet
-          </Button>
-        )}
-      </div>
+      {/* CTA */}
+      <Link
+        href="#contact"
+        className="hidden md:inline-flex relative overflow-hidden font-body text-label-md uppercase tracking-wider
+                   bg-cove-black text-cove-cream px-6 py-3 group"
+      >
+        <span className="absolute inset-0 bg-cove-accent translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+        <span className="relative z-10">Start a Project</span>
+      </Link>
     </nav>
   )
 }
